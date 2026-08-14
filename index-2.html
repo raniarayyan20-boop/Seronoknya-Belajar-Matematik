@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Seronoknya Belajar Matematik - Tingkatan 3 KSSM</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts: Fredoka (Mesra/Ceria) & Plus Jakarta Sans (Sangat Mudah Dibaca) -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Tetapan Asas & Font */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f0fdf4; /* Soft Mint Green Background */
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .font-brand {
+            font-family: 'Fredoka', cursive;
+        }
+
+        /* Animasi Ringan & Menarik */
+        .animate-bounce-short {
+            animation: bounceShort 2s infinite;
+        }
+        
+        @keyframes bounceShort {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:active, .card-hover:hover {
+            transform: translateY(-4px);
+        }
+
+        /* Butang Navigasi Aktif */
+        .nav-btn {
+            transition: all 0.2s ease;
+        }
+        .nav-btn.active {
+            background-color: #6366f1; /* Soft Indigo */
+            color: #ffffff;
+            box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.3);
+            border-color: #6366f1;
+        }
+
+        /* Custom Scrollbar Ringkas */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-600">
+
+    <!-- Header / Navigasi Atas (Mesra Sentuhan Telefon & Tablet) -->
+    <header class="bg-white/90 backdrop-blur-md sticky top-0 z-50 border-b border-indigo-100/80 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex justify-between items-center">
+            
+            <!-- Logo & Tajuk (Ikon Besar & Font Ceria) -->
+            <div class="flex items-center space-x-3">
+                <div class="bg-indigo-500 text-white w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shadow-md shadow-indigo-200 animate-bounce-short">
+                    <i class="fa-solid fa-shapes"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-bold font-brand text-slate-800 leading-tight" id="app-title">Seronoknya Belajar Matematik!</h1>
+                    <span class="text-xs sm:text-sm font-semibold text-indigo-500 bg-indigo-50 px-2.5 py-0.5 rounded-full border border-indigo-100" id="app-subtitle">
+                        Tingkatan 3 KSSM
+                    </span>
+                </div>
+            </div>
+
+            <!-- Togel Bahasa (Butang Besar & Mudah Ditekan) -->
+            <button onclick="toggleLanguage()" class="bg-amber-100 hover:bg-amber-200 active:scale-95 text-amber-900 px-4 py-2 rounded-2xl border border-amber-200/80 flex items-center gap-2 transition font-bold text-sm shadow-sm">
+                <i class="fa-solid fa-language text-xl text-amber-600"></i>
+                <span id="lang-btn-text">English</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Kandungan Utama (Responsive Layout) -->
+    <main class="max-w-5xl mx-auto px-4 py-6 flex-grow w-full space-y-6">
+
+        <!-- Kad Selamat Datang (Warna Soft Ceria + Ilustrasi Ikon Besar) -->
+        <div class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-400 rounded-3xl p-6 sm:p-8 text-white shadow-xl shadow-indigo-100 relative overflow-hidden">
+            <div class="relative z-10 max-w-xl space-y-2">
+                <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md px-3 py-1 rounded-full text-xs sm:text-sm font-bold border border-white/30">
+                    <i class="fa-solid fa-star text-yellow-300"></i>
+                    <span id="banner-tag">Zon Pembelajaran Interaktif</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-bold font-brand tracking-wide" id="banner-heading">Selamat Datang, Wira Matematik! 👋</h2>
+                <p class="text-indigo-100 text-sm sm:text-base leading-relaxed font-medium" id="banner-desc">
+                    Terokai bab-bab penting dengan nota ringkas, kalkulator interaktif, dan kuiz uji minda yang menyeronokkan!
+                </p>
+            </div>
+            <!-- Ikon Latar Belakang Transparet -->
+            <i class="fa-solid fa-calculator absolute -right-6 -bottom-8 text-white/10 text-9xl pointer-events-none"></i>
+        </div>
+
+        <!-- Navigasi Bab Ringkas (Pill Buttons Tatalan Horizonal) -->
+        <div class="space-y-2">
+            <div class="flex items-center justify-between px-1">
+                <h3 class="text-sm font-bold text-slate-500 uppercase tracking-wider flex items-center gap-2" id="label-select-chapter">
+                    <i class="fa-solid fa-compass text-indigo-500"></i> Pilih Bab Pembelajaran:
+                </h3>
+            </div>
+            
+            <div class="flex gap-3 overflow-x-auto pb-2 pt-1 no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0">
+                <button onclick="selectChapter('c1')" id="btn-c1" class="nav-btn active flex-shrink-0 px-5 py-3 rounded-2xl font-bold text-sm sm:text-base border border-slate-200 bg-white text-slate-700 shadow-sm hover:border-indigo-300 flex items-center gap-2 card-hover">
+                    <i class="fa-solid fa-superscript text-lg text-indigo-500"></i> <span id="nav-c1">Bab 1: Indeks</span>
+                </button>
+                <button onclick="selectChapter('c2')" id="btn-c2" class="nav-btn flex-shrink-0 px-5 py-3 rounded-2xl font-bold text-sm sm:text-base border border-slate-200 bg-white text-slate-700 shadow-sm hover:border-indigo-300 flex items-center gap-2 card-hover">
+                    <i class="fa-solid fa-square-root-variable text-lg text-emerald-500"></i> <span id="nav-c2">Bab 2: Bentuk Piawai</span>
+                </button>
+                <button onclick="selectChapter('c3')" id="btn-c3" class="nav-btn flex-shrink-0 px-5 py-3 rounded-2xl font-bold text-sm sm:text-base border border-slate-200 bg-white text-slate-700 shadow-sm hover:border-indigo-300 flex items-center gap-2 card-hover">
+                    <i class="fa-solid fa-piggy-bank text-lg text-pink-500"></i> <span id="nav-c3">Bab 3: Mat. Pengguna</span>
+                </button>
+                <button onclick="selectChapter('c5')" id="btn-c5" class="nav-btn flex-shrink-0 px-5 py-3 rounded-2xl font-bold text-sm sm:text-base border border-slate-200 bg-white text-slate-700 shadow-sm hover:border-indigo-300 flex items-center gap-2 card-hover">
+                    <i class="fa-solid fa-draw-polygon text-lg text-amber-500"></i> <span id="nav-c5">Bab 5: Trigonometri</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Grid Kandungan Responsive (Bahagian Kiri: Nota & Tool, Kanan: Kuiz) -->
+        <div class="grid lg:grid-cols-3 gap-6">
+            
+            <!-- Bahagian Utama (2 Kolum pada Skrin Komputer/Tablet) -->
+            <div class="lg:col-span-2 space-y-6">
+                
+                <!-- Kad Nota & Ringkasan Bab -->
+                <div class="bg-white p-6 sm:p-7 rounded-3xl shadow-sm border border-slate-100 card-hover">
+                    <div class="flex items-center gap-3 mb-4 pb-3 border-b border-slate-100">
+                        <div class="bg-indigo-100 text-indigo-600 w-12 h-12 rounded-2xl flex items-center justify-center text-xl font-bold">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+                        <h3 id="chapter-title" class="text-xl sm:text-2xl font-bold font-brand text-slate-800">Bab 1: Indeks</h3>
+                    </div>
+                    <div id="chapter-content" class="text-slate-600 text-base sm:text-lg leading-relaxed space-y-3">
+                        <!-- Disuntik melalui JS -->
+                    </div>
+                </div>
+
+                <!-- Kad Alat Interaktif / Kalkulator -->
+                <div class="bg-white p-6 sm:p-7 rounded-3xl shadow-sm border border-slate-100 card-hover">
+                    <div class="flex items-center gap-3 mb-4 pb-3 border-b border-slate-100">
+                        <div class="bg-emerald-100 text-emerald-600 w-12 h-12 rounded-2xl flex items-center justify-center text-xl font-bold">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+                        <h3 id="tool-title" class="text-xl sm:text-2xl font-bold font-brand text-slate-800">Kalkulator Interaktif</h3>
+                    </div>
+                    <div id="interactive-tool" class="text-slate-600 text-base">
+                        <!-- Disuntik melalui JS -->
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Bahagian Sisi / Panel Kuiz (1 Kolum) -->
+            <div class="lg:col-span-1 space-y-6">
+                
+                <!-- Kad Pangkat & Skor Gamifikasi -->
+                <div class="bg-gradient-to-br from-amber-300 via-amber-400 to-orange-400 rounded-3xl p-5 text-amber-950 shadow-md flex justify-around items-center text-center card-hover">
+                    <div class="space-y-0.5">
+                        <p class="text-xs font-extrabold uppercase tracking-wider text-amber-900/80" id="score-label">Mata Ganjaran</p>
+                        <p class="text-4xl font-extrabold font-brand" id="user-score">0</p>
+                    </div>
+                    <div class="w-0.5 h-12 bg-amber-900/20 rounded-full"></div>
+                    <div class="space-y-0.5">
+                        <p class="text-xs font-extrabold uppercase tracking-wider text-amber-900/80" id="streak-label">Pencapaian</p>
+                        <p class="text-xl font-bold font-brand flex items-center gap-1.5 justify-center">
+                            <i class="fa-solid fa-trophy text-amber-800 text-2xl"></i> 
+                            <span id="user-rank">Novis</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Kad Kuiz Uji Minda -->
+                <div class="bg-white p-6 sm:p-7 rounded-3xl shadow-sm border border-slate-100 card-hover">
+                    <div class="flex items-center gap-3 mb-4 pb-3 border-b border-slate-100">
+                        <div class="bg-pink-100 text-pink-600 w-10 h-10 rounded-2xl flex items-center justify-center text-lg font-bold">
+                            <i class="fa-solid fa-gamepad"></i>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold font-brand text-slate-800" id="quiz-box-title">Uji Minda Pantas</h3>
+                    </div>
+
+                    <div id="quiz-container" class="space-y-4">
+                        <p id="quiz-question" class="font-bold text-slate-800 text-base sm:text-lg leading-snug"></p>
+                        
+                        <div id="quiz-options" class="space-y-2.5">
+                            <!-- Pilihan Jawapan Disuntik melalui JS -->
+                        </div>
+                        
+                        <button id="quiz-submit-btn" onclick="checkAnswer()" class="w-full bg-indigo-500 hover:bg-indigo-600 active:scale-98 text-white font-bold py-3.5 rounded-2xl transition shadow-lg shadow-indigo-100 text-base flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i> <span id="btn-submit-text">Semak Jawapan</span>
+                        </button>
+                        
+                        <div id="quiz-feedback" class="text-center font-bold text-base hidden p-4 rounded-2xl transition-all duration-300"></div>
+                    </div>
+                </div>
+
+                <!-- Nota Keselamatan & Privasi Pelajar -->
+                <div class="bg-emerald-50/80 p-4 rounded-2xl text-xs sm:text-sm text-emerald-800 space-y-1 border border-emerald-100 flex items-start gap-3">
+                    <i class="fa-solid fa-shield-heart text-2xl text-emerald-500 mt-0.5"></i>
+                    <div>
+                        <p class="font-bold" id="safety-title">Aplikasi Selamat & Mesra Pelajar</p>
+                        <p class="text-emerald-700/90 leading-relaxed text-xs" id="safety-desc">Bebas iklan, tiada pembelian dalam talian, dan tidak memerlukan akaun. 100% selamat untuk pembelajaran kendiri.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer Simple -->
+    <footer class="bg-white border-t border-slate-100 py-6 mt-8">
+        <div class="max-w-5xl mx-auto px-4 text-center text-xs sm:text-sm text-slate-500 space-y-1 font-medium">
+            <p id="footer-text">© 2026 Seronoknya Belajar Matematik - Direka khas mengikut KSSM Tingkatan 3.</p>
+            <p class="text-slate-400 text-xs" id="footer-sub">Reka Bentuk Mesra Responsif | Akses Mudah Alih Android & iOS</p>
+        </div>
+    </footer>
+
+    <!-- Logik Aplikasi JavaScript (Bilingual & Interaktif) -->
+    <script>
+        let currentLang = 'ms';
+        let currentChapter = 'c1';
+        let selectedQuizOption = null;
+        let score = 0;
+
+        // Pangkalan Data Lengkap & Multilingual (Dua Bahasa)
+        const db = {
+            ms: {
+                appTitle: "Seronoknya Belajar Matematik!",
+                appSubtitle: "Tingkatan 3 KSSM",
+                bannerTag: "Zon Pembelajaran Interaktif",
+                bannerHeading: "Selamat Datang, Wira Matematik! 👋",
+                bannerDesc: "Terokai bab-bab penting dengan nota ringkas, kalkulator interaktif, dan kuiz uji minda yang menyeronokkan!",
+                labelSelectChapter: "Pilih Bab Pembelajaran:",
+                scoreLabel: "Mata Ganjaran",
+                streakLabel: "Pencapaian",
+                quizBoxTitle: "Uji Minda Pantas",
+                quizSubmitBtn: "Semak Jawapan",
+                safetyTitle: "Aplikasi Selamat & Mesra Pelajar",
+                safetyDesc: "Bebas iklan, tiada pembelian dalam talian, dan tidak memerlukan akaun. 100% selamat untuk pembelajaran kendiri.",
+                footerText: "© 2026 Seronoknya Belajar Matematik - Direka khas mengikut KSSM Tingkatan 3.",
+                footerSub: "Reka Bentuk Mesra Responsif | Akses Mudah Alih Android & iOS",
+                rankNovice: "Novis",
+                rankMaster: "Pakar",
+                navC1: "Bab 1: Indeks",
+                navC2: "Bab 2: Bentuk Piawai",
+                navC3: "Bab 3: Mat. Pengguna",
+                navC5: "Bab 5: Trigonometri",
+                chapters: {
+                    c1: {
+                        title: "Bab 1: Indeks",
+                        content: `
+                            <p>Hukum Indeks membolehkan pendaraban dan pembahagian nombor berulang ditulis dalam bentuk ringkas <b>a<sup>n</sup></b>.</p>
+                            <div class="bg-indigo-50 p-4 rounded-2xl border border-indigo-100 font-mono text-sm sm:text-base text-indigo-950 space-y-1.5 my-2">
+                                <p>• Pendaraban: <b>a<sup>m</sup> × a<sup>n</sup> = a<sup>m+n</sup></b></p>
+                                <p>• Pembahagian: <b>a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m-n</sup></b></p>
+                                <p>• Kuasa: <b>(a<sup>m</sup>)<sup>n</sup> = a<sup>m×n</sup></b></p>
+                                <p>• Kuasa Kosong: <b>a<sup>0</sup> = 1</b> (a ≠ 0)</p>
+                            </div>
+                        `,
+                        toolTitle: "Simulasi Hukum Indeks",
+                        toolHTML: `
+                            <p class="text-sm text-slate-500 mb-3 font-medium">Uji pendaraban indeks: <b>a<sup>m</sup> × a<sup>n</sup></b></p>
+                            <div class="grid grid-cols-3 gap-3 mb-4">
+                                <div>
+                                    <label class="block text-xs font-bold mb-1 text-slate-600">Asas (a):</label>
+                                    <input type="number" id="idx-a" value="2" class="w-full border-2 border-slate-200 p-2.5 rounded-xl text-center font-bold text-lg bg-slate-50 focus:border-indigo-400 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold mb-1 text-slate-600">Indeks m:</label>
+                                    <input type="number" id="idx-m" value="3" class="w-full border-2 border-slate-200 p-2.5 rounded-xl text-center font-bold text-lg bg-slate-50 focus:border-indigo-400 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold mb-1 text-slate-600">Indeks n:</label>
+                                    <input type="number" id="idx-n" value="4" class="w-full border-2 border-slate-200 p-2.5 rounded-xl text-center font-bold text-lg bg-slate-50 focus:border-indigo-400 outline-none">
+                                </div>
+                            </div>
+                            <button onclick="calcIndex()" class="w-full bg-indigo-500 hover:bg-indigo-600 active:scale-98 text-white font-bold py-3 rounded-xl text-sm transition shadow-md shadow-indigo-100 flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-calculator"></i> Kira & Permudahkan
+                            </button>
+                            <div id="idx-result" class="mt-4 p-4 bg-emerald-50 text-emerald-900 rounded-2xl text-center font-bold text-sm sm:text-base border border-emerald-200/80">
+                                Hasil: 2³ × 2⁴ = 2⁷ = 128
+                            </div>
+                        `,
+                        quiz: {
+                            q: "Permudahkan ungkapan berikut: (k⁴)³ ÷ k⁵",
+                            options: ["k⁷", "k¹²", "k²", "k⁵"],
+                            ans: 0,
+                            explanation: "Langkah: (k⁴)³ = k¹², kemudian k¹² ÷ k⁵ = k¹²⁻⁵ = k⁷."
+                        }
+                    },
+                    c2: {
+                        title: "Bab 2: Bentuk Piawai",
+                        content: `
+                            <p>Bentuk piawai digunakan untuk menulis nombor yang sangat besar atau sangat kecil dalam bentuk <b>A × 10<sup>n</sup></b>, dengan <b>1 ≤ A < 10</b> dan <b>n</b> ialah integer.</p>
+                            <div class="bg-indigo-50 p-4 rounded-2xl border border-indigo-100 text-sm sm:text-base text-indigo-950 my-2 space-y-1">
+                                <p>• <b>450,000</b> = 4.5 × 10<sup>5</sup></p>
+                                <p>• <b>0.0032</b> = 3.2 × 10<sup>-3</sup></p>
+                            </div>
+                        `,
+                        toolTitle: "Penukar Bentuk Piawai",
+                        toolHTML: `
+                            <label class="block text-xs font-bold mb-1 text-slate-600">Masukkan sebarang nombor:</label>
+                            <input type="number" id="std-input" value="850000" class="w-full border-2 border-slate-200 p-3 rounded-xl text-base font-bold font-mono mb-3 bg-slate-50 focus:border-indigo-400 outline-none">
+                            <button onclick="calcStandardForm()" class="w-full bg-indigo-500 hover:bg-indigo-600 active:scale-98 text-white font-bold py-3 rounded-xl text-sm transition shadow-md shadow-indigo-100 flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-arrow-right-arrow-left"></i> Tukar ke Bentuk Piawai
+                            </button>
+                            <div id="std-result" class="mt-4 p-4 bg-emerald-50 text-emerald-900 rounded-2xl text-center font-bold text-sm sm:text-base border border-emerald-200/80">
+                                Bentuk Piawai: 8.5 × 10⁵
+                            </div>
+                        `,
+                        quiz: {
+                            q: "Tuliskan 0.00072 dalam bentuk piawai.",
+                            options: ["7.2 × 10⁻⁴", "7.2 × 10⁴", "72 × 10⁻⁵", "0.72 × 10⁻³"],
+                            ans: 0,
+                            explanation: "Titik perpuluhan digerakkan 4 tempat ke kanan, maka n = -4. (7.2 × 10⁻⁴)"
+                        }
+                    },
+                    c3: {
+                        title: "Bab 3: Matematik Pengguna",
+                        content: `
+                            <p>Pengiraan faedah mudah untuk simpanan bank menggunakan formula khas.</p>
+                            <div class="bg-indigo-50 p-4 rounded-2xl border border-indigo-100 text-sm sm:text-base text-indigo-950 my-2">
+                                <p class="font-bold text-indigo-600">Formula Faedah Mudah: I = Prt</p>
+                                <p class="text-xs text-slate-600 mt-1">• <b>P</b> = Prinsipal (RM) | <b>r</b> = Kadar (%) | <b>t</b> = Masa (Tahun)</p>
+                            </div>
+                        `,
+                        toolTitle: "Kalkulator Faedah Mudah (I = Prt)",
+                        toolHTML: `
+                            <div class="grid grid-cols-3 gap-2 mb-3">
+                                <div>
+                                    <label class="block text-xs font-bold mb-1 text-slate-600">Prinsipal (RM):</label>
+                                    <input type="number" id="int-p" value="1000" class="w-full border-2 border-slate-200 p-2 rounded-xl text-xs font-bold bg-slate-50">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold mb-1 text-slate-600">Kadar r (%):</label>
+                                    <input type="number" id="int-r" value="5" class="w-full border-2 border-slate-200 p-2 rounded-xl text-xs font-bold bg-slate-50">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold mb-1 text-slate-600">Masa t (Thn):</label>
+                                    <input type="number" id="int-t" value="2" class="w-full border-2 border-slate-200 p-2 rounded-xl text-xs font-bold bg-slate-50">
+                                </div>
+                            </div>
+                            <button onclick="calcInterest()" class="w-full bg-indigo-500 hover:bg-indigo-600 active:scale-98 text-white font-bold py-3 rounded-xl text-sm transition shadow-md shadow-indigo-100 flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-coins"></i> Kira Faedah
+                            </button>
+                            <div id="int-result" class="mt-4 p-4 bg-emerald-50 text-emerald-900 rounded-2xl text-center font-bold text-sm sm:text-base border border-emerald-200/80">
+                                Jumlah Faedah (I): RM 100.00
+                            </div>
+                        `,
+                        quiz: {
+                            q: "Encik Lee menyimpan RM2,000 dengan kadar faedah mudah 3% setahun. Berapakah faedah selepas 2 tahun?",
+                            options: ["RM 120", "RM 60", "RM 200", "RM 1200"],
+                            ans: 0,
+                            explanation: "Pengiraan: I = 2000 × (3/100) × 2 = RM 120."
+                        }
+                    },
+                    c5: {
+                        title: "Bab 5: Nisbah Trigonometri",
+                        content: `
+                            <p>Nisbah trigonometri menentukan hubungan sudut dan sisi segi tiga bersudut tegak.</p>
+                            <div class="bg-indigo-50 p-3 rounded-2xl border border-indigo-100 text-xs sm:text-sm font-mono text-indigo-950 grid grid-cols-3 text-center gap-1 my-2">
+                                <div><b>sin θ</b><br>tentang/hip</div>
+                                <div><b>kos θ</b><br>sebelah/hip</div>
+                                <div><b>tan θ</b><br>tentang/sebelah</div>
+                            </div>
+                        `,
+                        toolTitle: "Kalkulator Sisi Trigonometri",
+                        toolHTML: `
+                            <div class="grid grid-cols-2 gap-3 mb-3">
+                                <div>
+                                    <label class="block text-xs font-bold mb-1 text-slate-600">Sisi Bertentangan:</label>
+                                    <input type="number" id="trig-opp" value="3" class="w-full border-2 border-slate-200 p-2.5 rounded-xl text-sm font-bold bg-slate-50">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold mb-1 text-slate-600">Sisi Bersebelahan:</label>
+                                    <input type="number" id="trig-adj" value="4" class="w-full border-2 border-slate-200 p-2.5 rounded-xl text-sm font-bold bg-slate-50">
+                                </div>
+                            </div>
+                            <button onclick="calcTrig()" class="w-full bg-indigo-500 hover:bg-indigo-600 active:scale-98 text-white font-bold py-3 rounded-xl text-sm transition shadow-md shadow-indigo-100 flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-ruler-combined"></i> Kira Hipotenus & tan θ
+                            </button>
+                            <div id="trig-result" class="mt-4 p-4 bg-emerald-50 text-emerald-900 rounded-2xl text-center font-bold text-sm sm:text-base border border-emerald-200/80">
+                                Hipotenus = 5.00 | tan θ = 0.75
+                            </div>
+                        `,
+                        quiz: {
+                            q: "Bagi segi tiga bersudut tegak, nisbah tan θ didefinisikan sebagai:",
+                            options: ["Tentang / Sebelah", "Tentang / Hipotenus", "Sebelah / Hipotenus", "Hipotenus / Tentang"],
+                            ans: 0,
+                            explanation: "Petua Formula: Tan = Tentang ÷ Sebelah (TOA)."
+                        }
+                    }
+                }
+            },
+            en: {
+                appTitle: "Math is Fun!",
+                appSubtitle: "Form 3 KSSM",
+                bannerTag: "Interactive Learning Zone",
+                bannerHeading: "Welcome, Math Hero! 👋",
+                bannerDesc: "Explore core topics with concise notes, interactive calculators, and exciting quizzes!",
+                labelSelectChapter: "Select Learning Chapter:",
+                scoreLabel: "Reward Points",
+                streakLabel: "Achievement",
+                quizBoxTitle: "Quick Quiz Challenge",
+                quizSubmitBtn: "Check Answer",
+                safetyTitle: "Safe & Student-Friendly App",
+                safetyDesc: "Ad-free, no in-app purchases, and no sign-up required. 100% safe for self-learning.",
+                footerText: "© 2026 Math is Fun - Specially designed for Malaysian Form 3 KSSM.",
+                footerSub: "Responsive Student-Friendly Design | Android & iOS Mobile Access",
+                rankNovice: "Novice",
+                rankMaster: "Master",
+                navC1: "Ch 1: Indices",
+                navC2: "Ch 2: Standard Form",
+                navC3: "Ch 3: Consumer Math",
+                navC5: "Ch 5: Trigonometry",
+                chapters: {
+                    c1: {
+                        title: "Chapter 1: Indices",
+                        content: `
+                            <p>Laws of Indices allow repeated multiplication and division of numbers to be written as <b>a<sup>n</sup></b>.</p>
+                            <div class="bg-indigo-50 p-4 rounded-2xl border border-indigo-100 font-mono text-sm sm:text-base text-indigo-950 space-y-1.5 my-2">
+                                <p>• Multiply: <b>a<sup>m</sup> × a<sup>n</sup> = a<sup>m+n</sup></b></p>
+                                <p>• Divide: <b>a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m-n</sup></b></p>
+                                <p>• Power: <b>(a<sup>m</sup>)<sup>n</sup> = a<sup>m×n</sup></b></p>
+                                <p>• Zero Power: <b>a<sup>0</sup> = 1</b> (a ≠ 0)</p>
+                            </div>
+                        `,
+                        toolTitle: "Index Law Simulator",
+                        toolHTML: `
+                            <p class="text-sm text-slate-500 mb-3 font-medium">Test index multiplication: <b>a<sup>m</sup> × a<sup>n</sup></b></p>
+                            <div class="grid grid-cols-3 gap-3 mb-4">
+                                <div>
+                                    <label class="block text-xs font-bold mb-1 text-slate-600">Base (a):</label>
+                                    <input type="number" id="idx-a" value="2" class="w-full border-2 border-slate-200 p-2.5 rounded-xl text-center font-bold text-lg bg-slate-50 focus:border-indigo-400 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold mb-1 text-slate-600">Index m:</label>
+                                    <input type="number" id="idx-m" value="3" class="w-full border-2 border-slate-200 p-2.5 rounded-xl text-center font-bold text-lg bg-slate-50 focus:border-indigo-400 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold mb-1 text-slate-600">Index n:</label>
+                                    <input type="number" id="idx-n" value="4" class="w-full border-2 border-slate-200 p-2.5 rounded-xl text-center font-bold text-lg bg-slate-50 focus:border-indigo-400 outline-none">
+                                </div>
+                            </div>
+                            <button onclick="calcIndex()" class="w-full bg-indigo-500 hover:bg-indigo-600 active:scale-98 text-white font-bold py-3 rounded-xl text-sm transition shadow-md shadow-indigo-100 flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-calculator"></i> Calculate & Simplify
+                            </button>
+                            <div id="idx-result" class="mt-4 p-4 bg-emerald-50 text-emerald-900 rounded-2xl text-center font-bold text-sm sm:text-base border border-emerald-200/80">
+                                Result: 2³ × 2⁴ = 2⁷ = 128
+                            </div>
+                        `,
+                        quiz: {
+                            q: "Simplify the expression: (k⁴)³ ÷ k⁵",
+                            options: ["k⁷", "k¹²", "k²", "k⁵"],
+                            ans: 0,
+                            explanation: "Steps: (k⁴)³ = k¹², then k¹² ÷ k⁵ = k¹²⁻⁵ = k⁷."
+                        }
+                    },
+                    c2: {
+                        title: "Chapter 2: Standard Form",
+                        content: `
+                            <p>Standard form is used to write very large or small numbers in the form <b>A × 10<sup>n</sup></b>, where <b>1 ≤ A < 10</b> and <b>n</b> is an integer.</p>
+                            <div class="bg-indigo-50 p-4 rounded-2xl border border-indigo-100 text-sm sm:text-base text-indigo-950 my-2 space-y-1">
+                                <p>• <b>450,000</b> = 4.5 × 10<sup>5</sup></p>
+                                <p>• <b>0.0032</b> = 3.2 × 10<sup>-3</sup></p>
+                            </div>
+                        `,
+                        toolTitle: "Standard Form Converter",
+                        toolHTML: `
+                            <label class="block text-xs font-bold mb-1 text-slate-600">Enter any number:</label>
+                            <input type="number" id="std-input" value="850000" class="w-full border-2 border-slate-200 p-3 rounded-xl text-base font-bold font-mono mb-3 bg-slate-50 focus:border-indigo-400 outline-none">
+                            <button onclick="calcStandardForm()" class="w-full bg-indigo-500 hover:bg-indigo-600 active:scale-98 text-white font-bold py-3 rounded-xl text-sm transition shadow-md shadow-indigo-100 flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-arrow-right-arrow-left"></i> Convert to Standard Form
+                            </button>
+                            <div id="std-result" class="mt-4 p-4 bg-emerald-50 text-emerald-900 rounded-2xl text-center font-bold text-sm sm:text-base border border-emerald-200/80">
+                                Standard Form: 8.5 × 10⁵
+                            </div>
+                        `,
+                        quiz: {
+                            q: "Express 0.00072 in standard form.",
+                            options: ["7.2 × 10⁻⁴", "7.2 × 10⁴", "72 × 10⁻⁵", "0.72 × 10⁻³"],
+                            ans: 0,
+                            explanation: "Shift decimal point 4 places right, so n = -4. (7.2 × 10⁻⁴)"
+                        }
+                    },
+                    c3: {
+                        title: "Chapter 3: Consumer Mathematics",
+                        content: `
+                            <p>Calculate simple interest on bank savings using a simple formula.</p>
+                            <div class="bg-indigo-50 p-4 rounded-2xl border border-indigo-100 text-sm sm:text-base text-indigo-950 my-2">
+                                <p class="font-bold text-indigo-600">Simple Interest Formula: I = Prt</p>
+                                <p class="text-xs text-slate-600 mt-1">• <b>P</b> = Principal (RM) | <b>r</b> = Rate (%) | <b>t</b> = Time (Years)</p>
+                            </div>
+                        `,
+                        toolTitle: "Simple Interest Calculator (I = Prt)",
+                        toolHTML: `
+                            <div class="grid grid-cols-3 gap-2 mb-3">
+                                <div>
+                                    <label class="block text-xs font-bold mb-1 text-slate-600">Principal (RM):</label>
+                                    <input type="number" id="int-p" value="1000" class="w-full border-2 border-slate-200 p-2 rounded-xl text-xs font-bold bg-slate-50">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold mb-1 text-slate-600">Rate r (%):</label>
+                                    <input type="number" id="int-r" value="5" class="w-full border-2 border-slate-200 p-2 rounded-xl text-xs font-bold bg-slate-50">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold mb-1 text-slate-600">Time t (Yrs):</label>
+                                    <input type="number" id="int-t" value="2" class="w-full border-2 border-slate-200 p-2 rounded-xl text-xs font-bold bg-slate-50">
+                                </div>
+                            </div>
+                            <button onclick="calcInterest()" class="w-full bg-indigo-500 hover:bg-indigo-600 active:scale-98 text-white font-bold py-3 rounded-xl text-sm transition shadow-md shadow-indigo-100 flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-coins"></i> Calculate Interest
+                            </button>
+                            <div id="int-result" class="mt-4 p-4 bg-emerald-50 text-emerald-900 rounded-2xl text-center font-bold text-sm sm:text-base border border-emerald-200/80">
+                                Total Interest (I): RM 100.00
+                            </div>
+                        `,
+                        quiz: {
+                            q: "Mr. Lee deposits RM2,000 with a simple interest rate of 3% per annum. What is the interest earned after 2 years?",
+                            options: ["RM 120", "RM 60", "RM 200", "RM 1200"],
+                            ans: 0,
+                            explanation: "Calculation: I = 2000 × (3/100) × 2 = RM 120."
+                        }
+                    },
+                    c5: {
+                        title: "Chapter 5: Trigonometric Ratios",
+                        content: `
+                            <p>Trigonometric ratios define the relationship between angles and sides of right-angled triangles.</p>
+                            <div class="bg-indigo-50 p-3 rounded-2xl border border-indigo-100 text-xs sm:text-sm font-mono text-indigo-950 grid grid-cols-3 text-center gap-1 my-2">
+                                <div><b>sin θ</b><br>opp/hyp</div>
+                                <div><b>cos θ</b><br>adj/hyp</div>
+                                <div><b>tan θ</b><br>opp/adj</div>
+                            </div>
+                        `,
+                        toolTitle: "Trigonometry Side Calculator",
+                        toolHTML: `
+                            <div class="grid grid-cols-2 gap-3 mb-3">
+                                <div>
+                                    <label class="block text-xs font-bold mb-1 text-slate-600">Opposite Side:</label>
+                                    <input type="number" id="trig-opp" value="3" class="w-full border-2 border-slate-200 p-2.5 rounded-xl text-sm font-bold bg-slate-50">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold mb-1 text-slate-600">Adjacent Side:</label>
+                                    <input type="number" id="trig-adj" value="4" class="w-full border-2 border-slate-200 p-2.5 rounded-xl text-sm font-bold bg-slate-50">
+                                </div>
+                            </div>
+                            <button onclick="calcTrig()" class="w-full bg-indigo-500 hover:bg-indigo-600 active:scale-98 text-white font-bold py-3 rounded-xl text-sm transition shadow-md shadow-indigo-100 flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-ruler-combined"></i> Calculate Hypotenuse & tan θ
+                            </button>
+                            <div id="trig-result" class="mt-4 p-4 bg-emerald-50 text-emerald-900 rounded-2xl text-center font-bold text-sm sm:text-base border border-emerald-200/80">
+                                Hypotenuse = 5.00 | tan θ = 0.75
+                            </div>
+                        `,
+                        quiz: {
+                            q: "For a right-angled triangle, tan θ ratio is defined as:",
+                            options: ["Opposite / Adjacent", "Opposite / Hypotenuse", "Adjacent / Hypotenuse", "Hypotenuse / Opposite"],
+                            ans: 0,
+                            explanation: "Formula Rule: Tan = Opposite ÷ Adjacent (TOA)."
+                        }
+                    }
+                }
+            }
+        };
+
+        // --- Logik UI & Penukaran Bahasa ---
+
+        function toggleLanguage() {
+            currentLang = (currentLang === 'ms') ? 'en' : 'ms';
+            document.getElementById('lang-btn-text').innerText = (currentLang === 'ms') ? 'English' : 'Bahasa Melayu';
+            updateStaticText();
+            selectChapter(currentChapter);
+        }
+
+        function updateStaticText() {
+            const data = db[currentLang];
+            document.getElementById('app-title').innerText = data.appTitle;
+            document.getElementById('app-subtitle').innerText = data.appSubtitle;
+            document.getElementById('banner-tag').innerText = data.bannerTag;
+            document.getElementById('banner-heading').innerText = data.bannerHeading;
+            document.getElementById('banner-desc').innerText = data.bannerDesc;
+            document.getElementById('label-select-chapter').innerText = data.labelSelectChapter;
+            document.getElementById('score-label').innerText = data.scoreLabel;
+            document.getElementById('streak-label').innerText = data.streakLabel;
+            document.getElementById('quiz-box-title').innerText = data.quizBoxTitle;
+            document.getElementById('btn-submit-text').innerText = data.quizSubmitBtn;
+            document.getElementById('safety-title').innerText = data.safetyTitle;
+            document.getElementById('safety-desc').innerText = data.safetyDesc;
+            document.getElementById('footer-text').innerText = data.footerText;
+            document.getElementById('footer-sub').innerText = data.footerSub;
+
+            document.getElementById('nav-c1').innerText = data.navC1;
+            document.getElementById('nav-c2').innerText = data.navC2;
+            document.getElementById('nav-c3').innerText = data.navC3;
+            document.getElementById('nav-c5').innerText = data.navC5;
+
+            document.getElementById('user-rank').innerText = (score >= 30) ? data.rankMaster : data.rankNovice;
+        }
+
+        function selectChapter(chapterKey) {
+            currentChapter = chapterKey;
+
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            const activeBtn = document.getElementById(`btn-${chapterKey}`);
+            if (activeBtn) activeBtn.classList.add('active');
+
+            const chData = db[currentLang].chapters[chapterKey];
+            document.getElementById('chapter-title').innerText = chData.title;
+            document.getElementById('chapter-content').innerHTML = chData.content;
+            document.getElementById('tool-title').innerText = chData.toolTitle;
+            document.getElementById('interactive-tool').innerHTML = chData.toolHTML;
+
+            renderQuiz(chData.quiz);
+        }
+
+        // --- Logik Kuiz ---
+
+        function renderQuiz(quizData) {
+            document.getElementById('quiz-question').innerText = quizData.q;
+            const container = document.getElementById('quiz-options');
+            container.innerHTML = '';
+            selectedQuizOption = null;
+
+            const feedback = document.getElementById('quiz-feedback');
+            feedback.classList.add('hidden');
+
+            quizData.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-3.5 rounded-2xl border-2 border-slate-100 hover:bg-indigo-50/70 hover:border-indigo-300 active:scale-98 transition text-sm sm:text-base font-bold text-slate-700 quiz-option-btn flex items-center gap-3';
+                btn.innerHTML = `<span class="w-7 h-7 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center text-xs font-bold font-brand">${String.fromCharCode(65 + idx)}</span> <span>${opt}</span>`;
+                
+                btn.onclick = () => {
+                    selectedQuizOption = idx;
+                    document.querySelectorAll('.quiz-option-btn').forEach(b => {
+                        b.classList.remove('bg-indigo-100', 'border-indigo-500', 'text-indigo-900');
+                    });
+                    btn.classList.add('bg-indigo-100', 'border-indigo-500', 'text-indigo-900');
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        function checkAnswer() {
+            if (selectedQuizOption === null) {
+                alert(currentLang === 'ms' ? "Sila pilih satu jawapan dahulu!" : "Please select an answer first!");
+                return;
+            }
+
+            const feedback = document.getElementById('quiz-feedback');
+            const quizData = db[currentLang].chapters[currentChapter].quiz;
+
+            feedback.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'bg-rose-100', 'text-rose-900');
+
+            if (selectedQuizOption === quizData.ans) {
+                feedback.classList.add('bg-emerald-100', 'text-emerald-900');
+                feedback.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 text-xl"></i> ${currentLang === 'ms' ? 'Syabas! Jawapan Tepat!' : 'Awesome! Correct Answer!'} 🎉<br><span class="font-normal text-xs sm:text-sm mt-1 block leading-relaxed">${quizData.explanation}</span>`;
+                
+                score += 10;
+                document.getElementById('user-score').innerText = score;
+                if(score >= 30) {
+                    document.getElementById('user-rank').innerText = db[currentLang].rankMaster;
+                }
+            } else {
+                feedback.classList.add('bg-rose-100', 'text-rose-900');
+                feedback.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-500 text-xl"></i> ${currentLang === 'ms' ? 'Kurang tepat. Cuba lagi!' : 'Incorrect. Try again!'} ❌`;
+            }
+        }
+
+        // --- Logik Pengiraan Alat Interaktif ---
+
+        function calcIndex() {
+            const a = parseFloat(document.getElementById('idx-a').value) || 0;
+            const m = parseFloat(document.getElementById('idx-m').value) || 0;
+            const n = parseFloat(document.getElementById('idx-n').value) || 0;
+            const totalIndex = m + n;
+            const val = Math.pow(a, totalIndex);
+            
+            const msg = (currentLang === 'ms') 
+                ? `Hasil: ${a}<sup>${m}</sup> × ${a}<sup>${n}</sup> = ${a}<sup>${totalIndex}</sup> = <b>${val}</b>`
+                : `Result: ${a}<sup>${m}</sup> × ${a}<sup>${n}</sup> = ${a}<sup>${totalIndex}</sup> = <b>${val}</b>`;
+            
+            document.getElementById('idx-result').innerHTML = msg;
+        }
+
+        function calcStandardForm() {
+            const num = parseFloat(document.getElementById('std-input').value);
+            if (isNaN(num) || num === 0) return;
+            
+            const exp = Math.floor(Math.log10(Math.abs(num)));
+            const a = (num / Math.pow(10, exp)).toFixed(2);
+            
+            const msg = (currentLang === 'ms')
+                ? `Bentuk Piawai: <b>${a} × 10<sup>${exp}</sup></b>`
+                : `Standard Form: <b>${a} × 10<sup>${exp}</sup></b>`;
+
+            document.getElementById('std-result').innerHTML = msg;
+        }
+
+        function calcInterest() {
+            const p = parseFloat(document.getElementById('int-p').value) || 0;
+            const r = parseFloat(document.getElementById('int-r').value) || 0;
+            const t = parseFloat(document.getElementById('int-t').value) || 0;
+
+            const interest = p * (r / 100) * t;
+
+            const msg = (currentLang === 'ms')
+                ? `Jumlah Faedah (I): <b>RM ${interest.toFixed(2)}</b>`
+                : `Total Interest (I): <b>RM ${interest.toFixed(2)}</b>`;
+
+            document.getElementById('int-result').innerHTML = msg;
+        }
+
+        function calcTrig() {
+            const opp = parseFloat(document.getElementById('trig-opp').value) || 0;
+            const adj = parseFloat(document.getElementById('trig-adj').value) || 0;
+
+            if (opp <= 0 || adj <= 0) return;
+
+            const hyp = Math.sqrt(opp * opp + adj * adj).toFixed(2);
+            const tanVal = (opp / adj).toFixed(2);
+
+            const msg = `Hipotenus = <b>${hyp}</b> | tan θ = <b>${tanVal}</b>`;
+            document.getElementById('trig-result').innerHTML = msg;
+        }
+
+        // Muat turun Bab 1 secara lalai
+        window.onload = () => {
+            selectChapter('c1');
+        };
+    </script>
+</body>
+</html>
